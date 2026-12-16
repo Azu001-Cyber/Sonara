@@ -177,7 +177,7 @@
   padding-inline: 1.5rem;
   padding-block: 0.75rem;
   border-radius: var(--radius-pill);
-  background-color: var(--color-accentSoft)
+  background-color: var(--color-accentSoft);
 }
 
 @utility muted{

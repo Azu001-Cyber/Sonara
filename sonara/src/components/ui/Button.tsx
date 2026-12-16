@@ -1,6 +1,15 @@
 import { Link } from "react-router"
 
-const Button = ({to, label, className, onEvent, btnState}) => {
+interface ButtonProps{
+    to?: string;
+    label: string;
+    className?: string;
+    onEvent?: () => void;
+    btnState?: boolean;
+}
+
+
+const Button = ({to, label, className, onEvent, btnState}:ButtonProps) => {
     return(
         <>
             <div>

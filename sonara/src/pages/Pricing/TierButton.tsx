@@ -1,10 +1,15 @@
 
-import Button from "../../components/ui/Button";
-
-const TierButton = ({label, className}) =>{
+interface TierButtonProps{
+    label:string;
+    className?:string;
+    onEvent?: () => void;
+}
+const TierButton = ({label, className, onEvent}:TierButtonProps) =>{
     return(
         <>
-            <Button className={`w-full rounded-sm border border-accent text-text py-5 ${className}`} label={label}/>
+            <button className={className} onClick={onEvent}> 
+                {label}
+            </button>
         </>
     )
 }

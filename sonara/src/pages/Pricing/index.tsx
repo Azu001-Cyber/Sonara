@@ -7,17 +7,19 @@ import Button from "../../components/ui/Button";
 import TierButton from "./TierButton";
 import { useState } from "react";
 import { CircleCheck } from "lucide-react";
+import { useNavigate } from "react-router";
+
+type Plan = "monthly" | "annual";
+
 
 const Pricing = () => {
 
     // const [pricetier, setPriceTier] = useState(PriceTier);
+    const navigate = useNavigate()
+    const [plan, setPlan] = useState<Plan>("monthly");
 
-    const [plan, setPlan] = useState('monthly')
-
-    function handelTierSwitch(arg:string){
-        console.log(arg, 'got clicked')
-        setPlan(arg)
-
+    function handleTierSwitch(selectedPlan: Plan) {
+    setPlan(selectedPlan);
     }
 
     return(
@@ -27,47 +29,84 @@ const Pricing = () => {
                     <h1>Simple, transparent 
                         <span className="text-accent">{" "}pricing</span>
                     </h1>
-                    <p>Choose the plan that resonates with your journey. No hidden fees <br /> just pure reflection.</p>
+                    <p>Choose the plan that resonates with your journey. No hidden fees <br className="hidden sm:inline" /> just pure reflection.</p>
                 </div>
 
+                {/* Billing Toggle */}
                 <div>
                     <Box className={'flex rounded-pill px-10 py-1 gap-5'}>
-                        <Button label={'Monthly'} className={plan === 'monthly' ? 'tier-switch-active' : 'tier-switch'} onEvent={() => handelTierSwitch("monthly")}/>
+                        <Button 
+                            label={'Monthly'} 
+                            className={plan === 'monthly' ? 'tier-switch-active' : 'tier-switch'} 
+                            onEvent={() => handleTierSwitch("monthly")}/>
 
-                        <Button label={'Annual'} className={plan === 'annual' ? 'tier-switch-active' : 'tier-switch'} onEvent={() => handelTierSwitch('annual')}/>
+                        <Button 
+                            label={'Annual (Save 21%)'} 
+                            className={plan === 'annual' ? 'tier-switch-active' : 'tier-switch'} 
+                            onEvent={() => handleTierSwitch('annual')}/>
                     </Box>
                 </div>
 
+                {/* Pricing Cards Grid */}
                 <div>
-                    <div className="text-start grid grid-cols-1  md:grid-cols-3 max-w-full md:max-w-6xl gap-10 p-10">
-                        {PriceTier.filter(data =>  data.plan === plan).map(data => (
-                            <div key={data.id}>
-                                <Box className={'flex flex-col space-y-5'}>
-                                    <h3 className="muted">{data.name}</h3>
+                    <div className="text-start grid grid-cols-1  md:grid-cols-3 w-full md:max-w-6xl gap-6 p-4">
+                        {PriceTier.filter(data =>  data.plan === plan).map(data => {
+                            const isPopular = data.name.includes("PLUS");
 
-                                    
-                                    <div className="flex flex-col">
-                                        <p className="font-bold text-text text-font-sm ">${data.price}<span className="muted text-sm font-light">/month</span></p>
-                                        {plan === "monthly" && <p className="h-10">Billed monthly. cancel anytime</p>}
-                                    </div>
-                                    
+                            return (
+                                <div key={data.id} className="h-full">
+                                    <Box className={`flex flex-col h-full p-8 space-y-6 relative ${isPopular ? "border-3! border-accent!" : ""}`}>
 
-                                    <p className="text-wrap">{data.desc}</p>
+                                        {/* Popular Badge */}
+                                        {isPopular && (
+                                        <span className="absolute -top-3.5 left-50  bg-accent text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                            Most Popular
+                                        </span>
+                                        )}
 
-                                    <div>
-                                        {data.offers.map((item, id) => (
-                                            <ul key={id} className="space-y-5">
-                                                <li className="flex gap-5"><CircleCheck className="text-accent"/> {item}</li>
+                                        {/* Tier Name */}
+                                        <h3 className="muted font-semibold tracking-wider text-sm">{data.name}</h3>
+
+                                        {/* Price & Billing Frequency */}
+                                        <div className="flex flex-col space-y-1">
+                                            <p className="font-bold text-text text-font-sm ">
+                                                ${data.price}
+                                                <span className="muted text-sm font-light">/month</span>
+                                            </p>
+                                            <p className="h-5 muted text-xs">
+                                                {data.price === 0 ? "Free forever"
+                                                : plan === "monthly"
+                                                ? "Billed monthly. Cancel anytime"
+                                                : `Billed $${data.price * 12} annually`}
+                                            </p>
+                                        </div>
+                                        
+                                        {/* Description */}
+                                        <p className="text-sm leading-relaxed">{data.desc}</p>
+
+                                        {/* <hr className="border-text/90"/> */}
+
+                                        {/* Features List */}
+                                            <ul className={'space-y-4 flex-1'}>
+                                                {data.offers.map((item, index) => (
+                                                    <li key={index} className="flex items-start gap-3 text-sm">
+                                                        <CircleCheck className="text-accent w-5 h-5 shrink-0 mt-0.5"/>
+                                                        <span>{item}</span>
+                                                    </li>
+                                                ))}
                                             </ul>
-                                        ))}
-                                    </div>
 
-                                    <div className="my-10">
-                                        <TierButton label={'Get Started'} to={'/waitlist'}/>
-                                    </div>
-                                </Box>
-                            </div>
-                        ))}
+                                            {/* CTA Button Pinned to Bottom */}
+                                            <div className="mt-auto w-full">
+                                                <TierButton 
+                                                    className={"w-full rounded-sm border border-accent text-text py-5 cursor-pointer"} 
+                                                    label={'Get Started'}
+                                                    onEvent={ () => navigate('/waitlist')}/>
+                                            </div>
+                                    </Box>
+                                </div>
+                        );
+                        })}
                     </div>
                 </div>
             </section>

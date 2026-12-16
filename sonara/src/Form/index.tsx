@@ -23,7 +23,7 @@ const JoinTheWaitlist = () => {
 
 
 
-    function handleFormInfo(e){
+    function handleFormInfo(e:React.ChangeEvent<HTMLInputElement>){
         const {name, value} = e.target
 
         setInfo(prev => ({
@@ -36,7 +36,7 @@ const JoinTheWaitlist = () => {
         // }, 1000)
     }
 
-    function validateField(name, value){
+    function validateField(name:string, value:string){
         let error_message = ""
 
         if(name === 'fullname'){
@@ -72,7 +72,7 @@ const JoinTheWaitlist = () => {
 
     }
 
-    const handleBlur = (e) => {
+    const handleBlur = (e:React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target
 
         const message = validateField(name, value)
@@ -97,7 +97,7 @@ const JoinTheWaitlist = () => {
                     number: "number_error"
                 }[name]
 
-                form_errors[errorKey] = message
+                form_errors[errorKey] = message;
             }
 
         })
@@ -106,7 +106,7 @@ const JoinTheWaitlist = () => {
     }
 
 
-    function handleSubmit(event){
+    function handleSubmit(event:React.FormEvent<HTMLFormElement>){
         event.preventDefault()
         
         const validationErrors = validateFormData(info)

@@ -8,6 +8,7 @@ export const PriceTier = [
         offers: [
             'Basic voice journaling',
             'Playback and delete records',
+            'Premium dark UI',
             'Records up to 5 mins',
         ],
         plan:'monthly'

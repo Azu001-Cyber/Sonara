@@ -1,29 +1,29 @@
 import {useRef, useEffect} from 'react'
 
 const FourDots = () => {
-    const containerRef = useRef(null);
+    const containerRef = useRef<HTMLDivElement>(null);
 
 
-  useEffect(() => {
-    const calculateCenterOffsets = () => {
-      const container = containerRef.current;
-      if (!container) return;
+    useEffect(() => {
+        const calculateCenterOffsets = () => {
+        const container = containerRef.current;
+        if (!container) return;
 
-      const containerRect = container.getBoundingClientRect();
-      const containerCenter = containerRect.left + containerRect.width / 2;
-      const dots = container.querySelectorAll(".dot");
+        const containerRect = container.getBoundingClientRect();
+        const containerCenter = containerRect.left + containerRect.width / 2;
+        const dots = container.querySelectorAll(".dot");
 
-      dots.forEach((dot) => {
-        const rect = dot.getBoundingClientRect();
-        const dotCenter = rect.left + rect.width / 2;
-        const deltaX = containerCenter - dotCenter;
-     // Calculate realistic roll angle based on circumference (or use fixed 360deg)
-        const radius = rect.width / 2;
-        const degrees = radius > 0 ? (deltaX / (2 * Math.PI * radius)) * 360 : 360;
+        dots.forEach((dot:Element) => {
+            const rect = dot.getBoundingClientRect();
+            const dotCenter = rect.left + rect.width / 2;
+            const deltaX = containerCenter - dotCenter;
+        // Calculate realistic roll angle based on circumference (or use fixed 360deg)
+            const radius = rect.width / 2;
+            const degrees = radius > 0 ? (deltaX / (2 * Math.PI * radius)) * 360 : 360;
 
-        dot.style.setProperty("--tx", `${deltaX}px`);
-        dot.style.setProperty("--rot", `${degrees}deg`);
-        });
+            dot.style.setProperty("--tx", `${deltaX}px`);
+            dot.style.setProperty("--rot", `${degrees}deg`);
+            });
     };
 
     calculateCenterOffsets();

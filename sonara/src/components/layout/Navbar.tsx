@@ -3,11 +3,44 @@ import Logo from "../ui/Logo";
 import Button from "../ui/Button";
 import { Link, useLocation} from "react-router";
 import {Spin as Hamburger} from "hamburger-react";
-import { useState } from "react";
 import ChangeThemeButton from "../ui/ThemeButton";
+import { useState, useEffect } from 'react'
+
+
+
+
+type Theme = 'light' | 'dark';
+const STORAGE_KEY = 'sonara-theme';
+
+function getInitialTheme():Theme{
+    try{
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'light' || saved === 'dark') return saved
+    } catch {}
+    return 'light'
+}
+
+
+
 const HeaderNav = () => {
     const location = useLocation()
     const [isOpen, setisOpen] = useState(false);
+
+    const [theme, setTheme] = useState<Theme>(getInitialTheme)
+    const isDark = theme === 'dark'
+
+    // apply to the page and remember the choice
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme)
+        try {
+        localStorage.setItem(STORAGE_KEY, theme)
+        } catch {}
+    }, [theme])
+
+    function handle(){
+        setTheme(isDark ? 'light' : 'dark')
+        setisOpen(false)
+    }
 
     return(
         <>
@@ -33,7 +66,7 @@ const HeaderNav = () => {
                         </ul>
                     </nav>
                     <div className="flex space-x-10 items-center">
-                        <ChangeThemeButton/>
+                        <ChangeThemeButton onEvent={handle} theme={isDark}/>
                         <Button to={'/waitlist'} label={'Join the waitlist'} className={'pri-btn text-wrap'}/>
                     </div>
                 </div>
@@ -74,7 +107,7 @@ const HeaderNav = () => {
                                 </li>
                             </ul>
                             <div className="flex flex-col space-y-10">
-                                <ChangeThemeButton/>
+                                <ChangeThemeButton onEvent={handle} theme={isDark}/>
                                 <Button 
                                 to={'/waitlist'} 
                                 label={'Join the waitlist'} 
