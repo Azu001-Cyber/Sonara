@@ -133,7 +133,7 @@
     font-style: italic;
   }
   h1{
-    font-size: var(--text-font-lg);
+    font-size: var(--text-font-md);
   }
   h2{
     font-size: var(--text-font-sm);

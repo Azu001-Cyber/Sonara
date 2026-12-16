@@ -25,8 +25,8 @@ const Pricing = () => {
     return(
         <>
             <section className="flex flex-col justify-center items-center my-15 gap-5 text-center">
-                <div>
-                    <h1>Simple, transparent 
+                <div className="">
+                    <h1 className="p-3 text-wrap">Simple, transparent 
                         <span className="text-accent">{" "}pricing</span>
                     </h1>
                     <p>Choose the plan that resonates with your journey. No hidden fees <br className="hidden sm:inline" /> just pure reflection.</p>
@@ -34,14 +34,14 @@ const Pricing = () => {
 
                 {/* Billing Toggle */}
                 <div>
-                    <Box className={'flex rounded-pill px-10 py-1 gap-5'}>
+                    <Box className={'flex items-center rounded-pill px-10 py-1 gap-5'}>
                         <Button 
                             label={'Monthly'} 
                             className={plan === 'monthly' ? 'tier-switch-active' : 'tier-switch'} 
                             onEvent={() => handleTierSwitch("monthly")}/>
 
                         <Button 
-                            label={'Annual (Save 21%)'} 
+                            label={'Annual (-21%)'} 
                             className={plan === 'annual' ? 'tier-switch-active' : 'tier-switch'} 
                             onEvent={() => handleTierSwitch('annual')}/>
                     </Box>
