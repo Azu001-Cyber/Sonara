@@ -1,8 +1,12 @@
 
 import {Sun, Moon} from 'lucide-react'
 
+interface ThemeButtonProps{
+    onEvent?: () => void;
+    theme:string;
+}
 
-const ChangeThemeButton = ({onEvent, theme}) => {
+const ChangeThemeButton = ({onEvent, theme}:ThemeButtonProps) => {
     const isDark = theme
 
     return(

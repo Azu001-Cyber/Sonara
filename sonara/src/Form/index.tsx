@@ -1,6 +1,17 @@
 import FormButton from "./ui/FormButton";
 import { useState } from "react";
 
+interface FormData {
+    fullname: string;
+    email: string;
+    number: string;
+}
+
+interface FormErrors {
+    fullname_error: string;
+    email_error: string;
+    number_error: string;
+}
 
 const JoinTheWaitlist = () => {
 
@@ -23,7 +34,7 @@ const JoinTheWaitlist = () => {
 
 
 
-    function handleFormInfo(e:React.ChangeEvent<HTMLInputElement>){
+    function handleFormInfo(e:React.ChangeEvent<HTMLInputElement | HTMLSelectElement>){
         const {name, value} = e.target
 
         setInfo(prev => ({
@@ -72,7 +83,7 @@ const JoinTheWaitlist = () => {
 
     }
 
-    const handleBlur = (e:React.ChangeEvent<HTMLInputElement>) => {
+    const handleBlur = (e:React.FocusEvent<HTMLInputElement>) => {
         const { name, value } = e.target
 
         const message = validateField(name, value)
@@ -83,24 +94,27 @@ const JoinTheWaitlist = () => {
             }))
     }
 
-    function validateFormData(data){
-        const form_errors = {}
+    function validateFormData(data: FormData):FormErrors{
+        const form_errors: FormErrors = {
+            fullname_error: "",
+            email_error: "",
+            number_error: "",
+        }
 
-        Object.keys(data).forEach(name => {
+        const errorMap: Record<keyof FormData, keyof FormErrors> = {
+        fullname: "fullname_error",
+        email: "email_error",
+        number: "number_error",
+    };
+
+        (Object.keys(data) as Array<keyof FormData>).forEach(name => {
             const message = validateField(name, data[name])
 
             if(message){
-
-                const errorKey = {
-                    fullname: "fullname_error",
-                    email: "email_error",
-                    number: "number_error"
-                }[name]
-
+                const errorKey = errorMap[name];
                 form_errors[errorKey] = message;
             }
-
-        })
+        });
 
         return form_errors
     }
@@ -136,6 +150,7 @@ const JoinTheWaitlist = () => {
 
         } catch (err) {
             setStatus("error");
+            return err
         }
     }
     console.log(info)
