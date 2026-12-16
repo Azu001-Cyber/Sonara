@@ -99,7 +99,7 @@ const Pricing = () => {
                                             {/* CTA Button Pinned to Bottom */}
                                             <div className="mt-auto w-full">
                                                 <TierButton 
-                                                    className={"w-full rounded-sm border border-accent text-text py-5 cursor-pointer"} 
+                                                    className={"w-full rounded-sm border border-accent text-text py-5 cursor-pointer tier-btn"} 
                                                     label={'Get Started'}
                                                     onEvent={ () => navigate('/waitlist')}/>
                                             </div>

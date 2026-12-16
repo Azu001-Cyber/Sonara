@@ -201,6 +201,12 @@
   -webkit-text-fill-color:transparent;
 } 
 
+@utility tier-btn{
+  transition: background-color 200ms ease-out;
+  &:hover { background: color-mix(in oklab, var(--color--accent), black 8%); }
+  &:active { background: color-mix(in oklab, var(--color-accent), black 14%);}
+  &:disabled { opacity: .5; pointer-events: none; }
+}
 /* Form style */
 @utility form-fields{
   caret-color: var(--color-accent);
