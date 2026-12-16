@@ -11,9 +11,9 @@ const FourDots = () => {
 
         const containerRect = container.getBoundingClientRect();
         const containerCenter = containerRect.left + containerRect.width / 2;
-        const dots = container.querySelectorAll(".dot");
+        const dots = container.querySelectorAll<HTMLElement>(".dot");
 
-        dots.forEach((dot:Element) => {
+        dots.forEach((dot) => {
             const rect = dot.getBoundingClientRect();
             const dotCenter = rect.left + rect.width / 2;
             const deltaX = containerCenter - dotCenter;

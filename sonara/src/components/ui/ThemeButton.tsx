@@ -3,7 +3,7 @@ import {Sun, Moon} from 'lucide-react'
 
 interface ThemeButtonProps{
     onEvent?: () => void;
-    theme:string;
+    theme: boolean;
 }
 
 const ChangeThemeButton = ({onEvent, theme}:ThemeButtonProps) => {
